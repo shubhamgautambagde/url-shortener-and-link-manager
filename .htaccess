@@ -1,0 +1,6 @@
+# Route everything to public/ and block direct access to internals (Apache).
+# On Nginx, point document root at public/ and deny app/ config/ database/ scripts/ storage/ tests/.
+RewriteEngine On
+RewriteRule ^(app|config|database|scripts|storage|tests)/ - [F,L]
+RewriteCond %{REQUEST_URI} !/public/
+RewriteRule ^(.*)$ public/$1 [L]
